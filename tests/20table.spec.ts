@@ -9,13 +9,13 @@ test('table validation', async({page})=>{
     const allColumns = await page.locator('thead tr th');
     const coloumncount = await allColumns.count();
 
-    console.log(coloumncount);
+    console.log("Total coloumns = "+ coloumncount);
     expect(coloumncount).toBe(4);
 
     const rows = await page.locator('tbody tr');
     const allrows = await rows.count();
 
-    console.log(allrows);
+    console.log("Total rows = " + allrows);
     expect(allrows).toBe(10);
 
 
