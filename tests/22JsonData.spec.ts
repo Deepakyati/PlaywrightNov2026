@@ -11,6 +11,12 @@ test('Json Data', async({page})=>{
     await page.getByLabel('password').fill(logindata.Password);
     await page.getByRole('button',{name: 'Submit'}).click();
 
+    await expect(page.getByText('Logged In Successfully')).toBeVisible();
+
+    await page.context().storageState({
+        path: 'playwright/.auth/admin.json'
+    });
+
     await page.waitForTimeout(5000);
 
 
