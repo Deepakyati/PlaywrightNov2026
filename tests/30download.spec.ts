@@ -8,10 +8,5 @@ test('calender date picker', async({page})=>{
         page.waitForEvent('download'),
         page.getByTestId('btn-download-csv').click(),
     ]);
-    
-
-
-
-
 
 })
