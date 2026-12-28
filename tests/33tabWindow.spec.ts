@@ -1,6 +1,6 @@
 import {test, expect, selectors} from '@playwright/test';
 
-test('calender date picker', async({page,context})=>{
+test('new tab', async({page,context})=>{
 
     await page.goto('https://playwrightautomation.com/practice.html?');
 
@@ -10,7 +10,21 @@ test('calender date picker', async({page,context})=>{
     ])
 
     await newPage.waitForLoadState();
-
     console.log(await newPage.title());
+
+})
+
+test('new window', async({page})=>{
+
+    await page.goto('https://playwrightautomation.com/practice.html?');
+
+    const [newWindow] = await Promise.all([
+        page.waitForEvent('popup'),
+        page.getByTestId('browser-random-window-btn').click()
+    ])
+
+    await newWindow.waitForLoadState();
+    console.log(await newWindow.title());
+
 
 })
