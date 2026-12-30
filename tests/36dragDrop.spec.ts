@@ -14,5 +14,10 @@ test('Drag and Drop', async({page})=>{
 
     await source2.dragTo(target2);
 
+    const source3 = page.getByTestId('drag-paris');
+    const target3 = page.getByTestId('drop-france');
+
+    await source3.dragTo(target3);
+
     await page.waitForTimeout(5000);
 })
